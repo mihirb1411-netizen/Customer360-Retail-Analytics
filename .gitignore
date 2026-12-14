@@ -1,0 +1,12 @@
+# Raw and processed data are large and are not committed. See README for how to obtain the raw file.
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.db
+*.parquet
+*.xlsx
+*.zip
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

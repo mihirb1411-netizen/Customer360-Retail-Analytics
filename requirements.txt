@@ -1,0 +1,9 @@
+# Notebooks were run in Google Colab (Python 3). Colab already includes these; versions are whatever Colab provides.
+pandas
+numpy
+matplotlib
+scipy
+scikit-learn
+pyarrow
+openpyxl
+jupyter

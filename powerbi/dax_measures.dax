@@ -1,0 +1,66 @@
+// Customer360 measures. Table names assume the CSV file names without extension.
+// Untested template: validate each against the notebook outputs (for example Customers = 5,839; Key Account Share % = 30.9%).
+
+// ---------- customer_360 ----------
+Customers = DISTINCTCOUNT ( customer_360[CustomerID] )
+
+Customer Revenue = SUM ( customer_360[Monetary] )
+
+Revenue Share % =
+DIVIDE ( [Customer Revenue], CALCULATE ( [Customer Revenue], ALL ( customer_360 ) ) )
+
+Customer Share % =
+DIVIDE ( [Customers], CALCULATE ( [Customers], ALL ( customer_360 ) ) )
+
+Median Customer Revenue = MEDIAN ( customer_360[Monetary] )
+
+Avg Orders per Customer = AVERAGE ( customer_360[Frequency] )
+
+Repeat Customers = CALCULATE ( [Customers], customer_360[Frequency] > 1 )
+
+Repeat Rate % = DIVIDE ( [Repeat Customers], [Customers] )
+
+Avg Days Since Last Purchase = AVERAGE ( customer_360[Recency] )
+
+// Observed inactivity tiers (not churn)
+Active Customers =
+CALCULATE ( [Customers], customer_360[InactivityTier] = "Active" )
+
+Inactive Customers =
+CALCULATE ( [Customers], customer_360[InactivityTier] = "Inactive (181-365 days)" )
+
+Dormant Customers =
+CALCULATE ( [Customers], customer_360[InactivityTier] = "Dormant (>365 days)" )
+
+Past Revenue of Inactive and Dormant =
+CALCULATE ( [Customer Revenue], customer_360[InactivityTier] <> "Active" )
+
+// Key accounts = top 1% of customers by revenue (flag created in notebook 06)
+Key Accounts = CALCULATE ( [Customers], customer_360[KeyAccount] = TRUE () )
+
+Key Account Revenue = CALCULATE ( [Customer Revenue], customer_360[KeyAccount] = TRUE () )
+
+Key Account Share % =
+DIVIDE ( [Key Account Revenue], CALCULATE ( [Customer Revenue], ALL ( customer_360 ) ) )
+
+// ---------- monthly_customer_flow ----------
+Active Customers (Month) = SUM ( monthly_customer_flow[ActiveCustomers] )
+
+New Customers = SUM ( monthly_customer_flow[NewCustomers] )
+
+Reactivated Customers = SUM ( monthly_customer_flow[ReactivatedCustomers] )
+
+// Weighted month-over-month retention. Filter the partial month (2011-12) out of the visual.
+MoM Retention % =
+DIVIDE (
+    SUM ( monthly_customer_flow[RetainedFromPrevMonth] ),
+    SUM ( monthly_customer_flow[PrevMonthActive] )
+)
+
+// ---------- country_summary ----------
+Country Revenue = SUM ( country_summary[net_revenue] )
+
+Largest Account Share % = MAX ( country_summary[largest_account_share_pct] ) / 100
+
+Dependent Market Flag =
+IF ( [Largest Account Share %] >= 0.4, "One account over 40% of revenue", "Spread" )
