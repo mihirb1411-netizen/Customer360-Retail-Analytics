@@ -23,7 +23,31 @@ data/        raw, processed, exports (not committed; see below)
 ```
 
 ## Live dashboard
-With GitHub Pages enabled (Settings → Pages → Deploy from branch → `main` → `/docs`), the dashboard is served at `https://<your-username>.github.io/Customer360-Retail-Analytics/`.
+**https://mihirb1411-netizen.github.io/Customer360-Retail-Analytics/** (three pages: Overview, Customers, Retention). The same file is in `dashboard/` and `docs/`.
+
+## Key charts
+**Sales are flat and seasonal.** January to November 2011 was +1.8% on 2010, with a peak every autumn and a sharp December and January fall.
+![Monthly net sales](reports/figures/A1_monthly_net_sales.png)
+
+**A quarter of customers produce almost three quarters of revenue.** Champions are 26.1% of customers and 71.6% of customer revenue.
+![Segment contribution](reports/figures/E5_segment_contribution.png)
+
+**RFM grid.** Every recency and frequency-monetary combination maps to exactly one segment.
+![RFM grid](reports/figures/E6_rfm_grid.png)
+
+**Revenue is concentrated in a few customers.** The top 1% (58 customers) hold 30.9% of customer revenue.
+![Customer Pareto](reports/figures/G1_customer_pareto.png)
+
+**Cohort retention.** About 21% of a cohort buys in month 1 and 18% in month 12. The December 2009 cohort includes existing customers.
+![Cohort heatmap](reports/figures/F1_cohort_heatmap.png)
+
+**Inactive is not churned.** About one in three customers flagged inactive at 180 days bought again in the backtests.
+![Inactive customers who return](reports/figures/F8_inactive_customers_who_return.png)
+
+**Export markets depend on a few accounts.** Netherlands, Australia and EIRE are mostly one or two customers.
+![Country account dependence](reports/figures/G6_country_revenue_and_account_dependence.png)
+
+All 39 charts are in `reports/figures/`; the numbers behind them are in `reports/analytical_findings.md`.
 
 ## Data and attribution
 Dataset: **Online Retail II**, UCI Machine Learning Repository, https://doi.org/10.24432/C5CG6D. Licence **CC BY 4.0** (see `NOTICE.md`). Creator: Daqing Chen (2019). Code is MIT-licensed (`LICENSE`). The raw file is large and is **not** in this repository: download it from the link above (notebook 01 does this in Colab and writes it to `data/raw/`). Processed Parquet files and the SQLite database are also excluded by `.gitignore`.
@@ -47,5 +71,3 @@ Dataset: **Online Retail II**, UCI Machine Learning Repository, https://doi.org/
 ## Limitations
 Two years of data; December 2011 is partial; cancellations matched by rules; early-2010 "new" customers include earlier buyers; segments are relative to this dataset; no cost or buyer-type data. Details in `reports/final_report.md`.
 
-## Figures
-Charts are saved by the notebooks in Drive at `reports/figures/`. Copy that folder into `reports/figures/` here to show them in the repository.
